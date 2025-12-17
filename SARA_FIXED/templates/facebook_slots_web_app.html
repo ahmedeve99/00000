@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>SARA FB Slots</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0a5cff;
+      --blue-light:#3b82f6;
+      --bg:#f4f8ff;
+      --card:#ffffff;
+    }
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{margin:0;background:linear-gradient(135deg,var(--bg),#eaf1ff)}
+    .app-title{
+      text-align:center;
+      font-size:32px;
+      font-weight:800;
+      color:var(--blue);
+      margin:20px 0;
+    }
+    .login-box{
+      max-width:420px;
+      margin:60px auto;
+      background:var(--card);
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 20px 40px rgba(10,92,255,.2);
+      text-align:center;
+    }
+    .login-box h2{margin-bottom:20px;color:#333}
+    input{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      font-size:16px;
+      margin-bottom:15px;
+    }
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),var(--blue-light));
+      color:#fff;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+    }
+    button:hover{transform:scale(1.03)}
+    .slots{
+      display:none;
+      padding:30px;
+    }
+    .top-bar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    .logout{
+      background:#ef4444;
+      width:auto;
+      padding:10px 20px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+      gap:20px;
+    }
+    .slot{
+      background:var(--card);
+      border-radius:18px;
+      padding:20px 10px;
+      text-align:center;
+      box-shadow:0 10px 25px rgba(0,0,0,.1);
+      cursor:pointer;
+      transition:.3s;
+    }
+    .slot:hover{transform:translateY(-6px)}
+    .slot img{width:48px;margin-bottom:10px}
+    .slot span{display:block;font-weight:600;color:#333}
+  </style>
+</head>
+<body>
+
+<div class="app-title">SARA Facebook Slots</div>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+  <h2>تسجيل الدخول</h2>
+  <input type="text" id="code" placeholder="أدخل رمز الدخول">
+  <button onclick="login()">تسجيل الدخول</button>
+</div>
+
+<!-- SLOTS -->
+<div class="slots" id="slotsBox">
+  <div class="top-bar">
+    <h3>لوحة السلوات</h3>
+    <button class="logout" onclick="logout()">تسجيل الخروج</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const codes = [
+'ab4TA96H','ic9hZIIh','L7wpMhbA','GMJ3rlo4','O4cQgnzf','Hkpp1HGs','yvKhF6Li','FSGAFnMc','1onPA7Ym','wZiHFvbL','YDdeo22U','ka6WIFOe','xhelGe2v','kphCXsqq','ytwWwLv4','PS8wjiOA','iOsBNuRo','rKSuId56','n5LQIF0U','fRLT4BT7','DiCDF9JG','Z0pOh3WJ','e1b7NiLk','yaKMqr9J','jRuQ2YCU','nwSSXqFv','GdDctxAw','2AdaN9ul','Jewxkl5i','2EHEA169','3q7DqwR7','5ueF1dza','yAxEEPek','uotlRCDA','9pxhXGoK','iRl9GIhP','6O2hCIMU','zXFICbic','ECVqB32f','8Yadb4Gl','eJOl9hnv','KxkKpsiX','6AFJ44Um','nQLROt3g','9BtnjYBd','lGrxGqxl','QCfCmF20','UWArOF5S','4rzVshk7','IVyvOrkD'
+];
+
+function login(){
+  const c = document.getElementById('code').value.trim();
+  if(codes.includes(c)){
+    localStorage.setItem('session',c);
+    showSlots();
+  }else{
+    alert('رمز غير صحيح');
+  }
+}
+
+function logout(){
+  localStorage.removeItem('session');
+  location.reload();
+}
+
+function showSlots(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('slotsBox').style.display='block';
+  const g=document.getElementById('grid');
+  g.innerHTML='';
+  for(let i=1;i<=50;i++){
+    g.innerHTML+=`
+      <div class="slot" onclick="openFB()">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png">
+        <span>Slot ${i}</span>
+      </div>`;
+  }
+}
+
+function openFB(){
+  window.open('https://www.facebook.com','_blank');
+}
+
+if(localStorage.getItem('session')) showSlots();
+</script>
+</body>
+</html>
